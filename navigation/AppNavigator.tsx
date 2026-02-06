@@ -5,7 +5,7 @@ import AuthNavigator from './AuthStack';
 import MainTabNavigator from './MainTabNavigator';
 import SplashScreen from '../screens/SplashScreen';
 import { auth } from '../firebaseConfig';
-import { User, onAuthStateChanged } from 'firebase/auth'; // Tambahkan onAuthStateChanged
+import { User, onAuthStateChanged } from 'firebase/auth'; 
 import LearningPageScreen from '../screens/learn/LearningPageScreen';
 import TestPage1Screen from '../screens/learn/TestPage1Screen';
 import TestPage2Screen from '../screens/learn/TestPage2Screen';
@@ -35,23 +35,21 @@ const AppNavigator: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    // Penggunaan onAuthStateChanged yang lebih standar untuk Firebase v9+
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       if (initializing) setInitializing(false);
     });
 
-    return unsubscribe; // Langsung return function untuk cleanup
-  }, []); // Hapus dependency initializing agar tidak re-subscribe terus menerus
-
-  // Logika render tetap aman
+    return unsubscribe; 
+  }, []); 
+ 
   if (initializing) {
     return <SplashScreen />;
   }
 
   return (
     <NavigationContainer>
-      {/* screenOptions headerShown: false sudah benar menggunakan boolean asli */}
+     
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
         {user ? (
           <RootStack.Group>

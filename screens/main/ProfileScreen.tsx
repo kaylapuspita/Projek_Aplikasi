@@ -88,12 +88,12 @@ const ProfileScreen: React.FC = () => {
       
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
         
-        {/* --- HEADER DENGAN TOMBOL BACK YANG SUDAH BERFUNGSI --- */}
+        
         <View style={styles.headerBackground}>
           <SafeAreaView style={styles.headerButtons}>
             <TouchableOpacity 
               style={styles.iconCircle} 
-              onPress={() => navigation.goBack()} // Perbaikan: Sekarang sudah bisa kembali
+              onPress={() => navigation.goBack()} 
               activeOpacity={0.7}
             >
               <Ionicons name="chevron-back" size={24} color="#2D3748" />
@@ -107,11 +107,11 @@ const ProfileScreen: React.FC = () => {
           </SafeAreaView>
         </View>
 
-        {/* --- FOTO PROFIL (AVATAR_KAYLA.JPEG) --- */}
+        
         <View style={styles.userInfoContainer}>
           <View style={styles.avatarWrapper}>
             <Image 
-              source={require('../../assets/avatar_kayla.jpeg')} // Menggunakan image lokal sesuai request
+              source={require('../../assets/avatar_kayla.jpeg')} 
               style={styles.avatarImage}
               resizeMode="cover"
             />
@@ -128,7 +128,7 @@ const ProfileScreen: React.FC = () => {
           </View>
         </View>
 
-        {/* Stats Row */}
+        
         <View style={styles.statsContainer}>
           <View style={styles.statBox}>
             <Text style={styles.statNumberText}>{totalLearningHours.toFixed(0)}+ hours</Text>
@@ -146,7 +146,7 @@ const ProfileScreen: React.FC = () => {
           </View>
         </View>
 
-        {/* Dashboard Section */}
+       
         <View style={styles.sectionCard}>
           <Text style={styles.sectionHeaderTitle}>Dashboard</Text>
           
@@ -181,7 +181,7 @@ const ProfileScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
-        {/* My Account Section */}
+       
         <View style={styles.sectionCard}>
           <Text style={styles.sectionHeaderTitle}>My Account</Text>
           
@@ -196,7 +196,7 @@ const ProfileScreen: React.FC = () => {
 
       </ScrollView>
 
-      {/* Modal Logout */}
+      
       <Modal animationType="fade" transparent={true} visible={showLogoutModal} onRequestClose={() => setShowLogoutModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
@@ -215,7 +215,7 @@ const ProfileScreen: React.FC = () => {
   );
 };
 
-// ... (Styles tetap sama seperti sebelumnya)
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF' },
   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },

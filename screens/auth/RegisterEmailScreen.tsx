@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, TextInput, TouchableOpacity, SafeAreaView } fro
 import { Ionicons } from '@expo/vector-icons';
 
 const RegisterEmailScreen = ({ navigation, route }: any) => {
-  // PERBAIKAN: Tambahkan "|| {}" agar tidak undefined
   const { age, name } = route.params || {}; 
   const [email, setEmail] = useState('');
 
@@ -20,7 +19,6 @@ const RegisterEmailScreen = ({ navigation, route }: any) => {
       </TouchableOpacity>
 
       <View style={styles.content}>
-        {/* Tampilkan nama secara dinamis */}
         <Text style={styles.title}>What is your email, {name || 'User'}?</Text>
 
         <TextInput

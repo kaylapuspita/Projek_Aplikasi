@@ -1,7 +1,7 @@
-// types/types.ts
+
 import { Timestamp } from "firebase/firestore";
 
-// Data models
+
 export interface LanguageProgress {
   languageId: string;
   languageName: string;
@@ -59,7 +59,7 @@ export interface Question {
   sentence?: string[];
 }
 
-// Navigation types (if you use them)
+
 export type AuthStackParamList = {
   Login: undefined;
   RegisterName: undefined;

@@ -1,4 +1,3 @@
-// screens/ErrorNoNeworkScreen.tsx
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import NoNetworkDisplay from '../../components/NoNetworkDisplay';
@@ -16,7 +15,7 @@ const ErrorNoNeworkScreen: React.FC<ErrorNoNetworkScreenProps> = ({ navigation }
     if (isConnected) {
       navigation.goBack();
     } else {
-      // still offline
+      
     }
   };
 

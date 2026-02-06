@@ -36,7 +36,7 @@ const LanguageCard: React.FC<LanguageCardProps> = ({
   const displayName = language?.name || languageName || name || 'Unknown';
   const displayImage = language?.thumbnail || thumbnail || image || language?.image || undefined;
 
-  // Memastikan progress adalah angka valid untuk gaya width
+  
   const validProgress = typeof progress === 'number' ? progress : 0;
 
   if (variant === 'small') {
@@ -55,7 +55,7 @@ const LanguageCard: React.FC<LanguageCardProps> = ({
   }
 
   if (variant === 'large') {
-    // Memastikan isActiveLearning adalah boolean murni
+    
     const backgroundColor = !!isActiveLearning ? COLORS.success : COLORS.secondary;
     const textColor = COLORS.white;
 
@@ -88,7 +88,7 @@ const LanguageCard: React.FC<LanguageCardProps> = ({
         <View style={styles.progressCardInfo}>
           <Text style={styles.progressCardName}>{displayName}</Text>
           <View style={styles.progressBarBackground}>
-            {/* Perbaikan: Gunakan template string yang lebih aman atau angka murni jika memungkinkan */}
+            
             <View style={[styles.progressBarFill, { width: `${validProgress}%` }]} />
           </View>
           {children}
@@ -102,7 +102,7 @@ const LanguageCard: React.FC<LanguageCardProps> = ({
 };
 
 const styles = StyleSheet.create({
-  // ... (Gunakan styles yang sudah Anda miliki)
+  
   smallCard: { width: SIZES.width / 3 - SIZES.padding * 1.5, margin: SIZES.base, alignItems: 'center', backgroundColor: COLORS.white, borderRadius: SIZES.radius, padding: SIZES.base, elevation: 2 },
   smallCardImage: { width: 80, height: 80, borderRadius: SIZES.base, marginBottom: SIZES.base },
   smallCardText: { ...FONTS.body4, color: COLORS.text, textAlign: 'center' },

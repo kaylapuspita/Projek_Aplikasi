@@ -8,7 +8,6 @@ const { width } = Dimensions.get('window');
 const LearningPage = ({ navigation, route }: any) => {
   const { languageName } = route.params || { languageName: 'Sundanese' };
   
-  // State untuk menyimpan modul yang dipilih (null artinya belum ada yang dipilih)
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
 
   const handleLearnNow = () => {
@@ -17,11 +16,11 @@ const LearningPage = ({ navigation, route }: any) => {
 
     } else if (selectedModule === 'Grammar') {
 
-      // NAVIGASI KE TEST PAGE 2
+      
       navigation.navigate('TestPage2', { languageName }); 
     } else if (selectedModule === 'Vocabulary') {
       
-      // Navigasi ke TestPage3 jika nanti kamu buat
+     
       navigation.navigate('TestPage3', { languageName });
     } else {
       Alert.alert("Pilih Modul", "Silakan klik salah satu modul terlebih dahulu.");
@@ -30,7 +29,6 @@ const LearningPage = ({ navigation, route }: any) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
       <View style={styles.navHeader}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconBtn}>
           <Ionicons name="chevron-back" size={24} color="#2D3748" />
@@ -42,7 +40,7 @@ const LearningPage = ({ navigation, route }: any) => {
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
-        {/* Illustration Section */}
+       
         <View style={styles.illustrationContainer}>
           <Image 
             source={require('../../assets/sundanese_couple.png')} 
@@ -52,9 +50,9 @@ const LearningPage = ({ navigation, route }: any) => {
           <Text style={styles.mainTitle}>Learn {languageName}</Text>
         </View>
 
-        {/* Module List */}
+       
         <View style={styles.moduleList}>
-          {/* Module 1: Introduction */}
+         
           <TouchableOpacity onPress={() => setSelectedModule('Introduction')}>
             <ModuleCard 
               title="Introduction" 
@@ -64,11 +62,11 @@ const LearningPage = ({ navigation, route }: any) => {
               icon="people-outline" 
               progress={0.2} 
               count="9/50"
-              isSelected={selectedModule === 'Introduction'} // Cek apakah terpilih
+              isSelected={selectedModule === 'Introduction'} 
             />
           </TouchableOpacity>
 
-          {/* Module 2: Grammar */}
+          
           <TouchableOpacity onPress={() => setSelectedModule('Grammar')}>
             <ModuleCard 
               title="Grammar" 
@@ -82,7 +80,7 @@ const LearningPage = ({ navigation, route }: any) => {
             />
           </TouchableOpacity>
 
-          {/* Module 3: Vocabulary */}
+         
           <TouchableOpacity onPress={() => setSelectedModule('Vocabulary')}>
             <ModuleCard 
               title="Vocabulary" 
@@ -98,12 +96,12 @@ const LearningPage = ({ navigation, route }: any) => {
         </View>
       </ScrollView>
 
-      {/* Floating Footer Button */}
+      
       <View style={styles.footer}>
         <TouchableOpacity 
           style={[
             styles.btnStart, 
-            { backgroundColor: selectedModule ? '#40BFFF' : '#CBD5E0' } // Berubah warna jika belum pilih
+            { backgroundColor: selectedModule ? '#40BFFF' : '#CBD5E0' } 
           ]} 
           onPress={handleLearnNow}
         >
@@ -115,11 +113,11 @@ const LearningPage = ({ navigation, route }: any) => {
   );
 };
 
-// Reusable Module Card Component
+
 const ModuleCard = ({ title, subtitle, level, color, icon, progress, count, isSelected }: any) => (
   <View style={[
     styles.card, 
-    isSelected && { borderColor: color, borderWidth: 2, backgroundColor: '#F7FAFC' } // Style jika terpilih
+    isSelected && { borderColor: color, borderWidth: 2, backgroundColor: '#F7FAFC' } 
   ]}>
     <View style={[styles.badge, { backgroundColor: color }]}>
       <Ionicons name={icon} size={28} color="#FFF" />

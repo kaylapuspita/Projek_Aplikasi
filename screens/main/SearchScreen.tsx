@@ -16,7 +16,7 @@ import NetInfo from '@react-native-community/netinfo';
 
 const { width } = Dimensions.get('window');
 
-// Data Bahasa - Pastikan 'name' di sini sama dengan key di LanguageDetailScreen
+
 const LANGUAGES = [
   { id: '1', name: 'Sundanese', image: require('../../assets/sunda.png'), category: '#Sunda' },
   { id: '2', name: 'Javanese', image: require('../../assets/java.png'), category: '#Javanese' },
@@ -36,7 +36,7 @@ const SearchScreen = ({ navigation }: any) => {
   const [isConnected, setIsConnected] = useState(true);
   const [activeCategory, setActiveCategory] = useState('#Sunda');
 
-  // Monitor Koneksi Internet
+ 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
       setIsConnected(state.isConnected ?? true);
@@ -44,12 +44,12 @@ const SearchScreen = ({ navigation }: any) => {
     return () => unsubscribe();
   }, []);
 
-  // Filter pencarian
+  
   const filteredLanguages = LANGUAGES.filter(lang =>
     lang.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // TAMPILAN JIKA TIDAK ADA KONEKSI
+  
   if (!isConnected) {
     return (
       <SafeAreaView style={styles.errorContainer}>
@@ -67,13 +67,13 @@ const SearchScreen = ({ navigation }: any) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header Biru dengan Desain Awan */}
+      
       <View style={styles.blueHeader}>
         <Image source={require('../../assets/clouds.png')} style={styles.cloudImage} />
         <Text style={styles.headerTitle}>Which Language</Text>
         <Text style={styles.headerSubtitle}>would you like to learn?</Text>
         
-        {/* Search Bar */}
+       
         <View style={styles.searchBox}>
           <TextInput
             style={styles.searchInput}
@@ -87,7 +87,7 @@ const SearchScreen = ({ navigation }: any) => {
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>
-        {/* Kategori Chips */}
+        
         <View style={styles.categoryContainer}>
           <Text style={styles.sectionTitle}>Category:</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
@@ -103,7 +103,7 @@ const SearchScreen = ({ navigation }: any) => {
           </ScrollView>
         </View>
 
-        {/* List Bahasa Horizontal */}
+        
         <View style={{ paddingHorizontal: 20 }}>
           {filteredLanguages.length > 0 ? (
             <FlatList
@@ -115,7 +115,7 @@ const SearchScreen = ({ navigation }: any) => {
                 <TouchableOpacity 
                     style={styles.langCard}
                     onPress={() => navigation.navigate('LanguageDetail', { 
-                        languageName: item.name, // INI HARUS SAMA DENGAN DI DETAIL SCREEN
+                        languageName: item.name, 
                         image: item.image 
                     })}
                 >
@@ -125,7 +125,7 @@ const SearchScreen = ({ navigation }: any) => {
               )}
             />
           ) : (
-            /* Tampilan Not Found */
+            
             <View style={styles.notFoundContainer}>
               <Image source={require('../../assets/not_found.png')} style={styles.notFoundImage} />
               <Text style={styles.notFoundTitle}>Not Found</Text>
@@ -136,7 +136,7 @@ const SearchScreen = ({ navigation }: any) => {
           )}
         </View>
 
-        {/* Previous Courses - Hanya muncul jika tidak sedang mencari */}
+       
         {searchQuery === '' && (
           <View style={styles.previousSection}>
             <Text style={styles.sectionTitleBold}>Previous Language Courses</Text>

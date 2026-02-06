@@ -1,15 +1,13 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-
-// Import semua screen
 import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
 import RegisterAgeScreen from '../screens/auth/RegisterAgeScreen';
 import RegisterNameScreen from '../screens/auth/RegisterNameScreen';
 import RegisterEmailScreen from '../screens/auth/RegisterEmailScreen';
 import RegisterPasswordScreen from '../screens/auth/RegisterPasswordScreen';
-import HomeScreen from '../screens/main/HomeScreen'; // Pastikan di-import
-import LearningPageScreen from '../screens/learn/LearningPageScreen'; // Ini yang tadi kurang
+import HomeScreen from '../screens/main/HomeScreen'; 
+import LearningPageScreen from '../screens/learn/LearningPageScreen'; 
 
 
 export type AuthStackParamList = {

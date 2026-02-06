@@ -4,7 +4,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Image, SafeAreaView } from 'r
 const RegisterScreen = ({ navigation }: any) => {
   return (
     <View style={styles.container}>
-      {/* Bagian Biru Atas */}
+     
       <View style={styles.headerBlue}>
         <SafeAreaView>
           <Image 
@@ -15,7 +15,6 @@ const RegisterScreen = ({ navigation }: any) => {
         </SafeAreaView>
       </View>
 
-      {/* Bagian Putih Bawah */}
       <View style={styles.contentCard}>
         <Text style={styles.title}>Create Your Profile Now!</Text>
         <Text style={styles.subtitle}>
@@ -45,7 +44,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#0095FF' 
   },
   headerBlue: { 
-    height: '55%', // Sedikit lebih tinggi agar ilustrasi lega
+    height: '55%', 
     justifyContent: 'center', 
     alignItems: 'center' 
   },
@@ -60,8 +59,8 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 50, 
     padding: 30, 
     alignItems: 'center',
-    elevation: 10, // Shadow untuk Android
-    shadowColor: '#000', // Shadow untuk iOS
+    elevation: 10, 
+    shadowColor: '#000', 
     shadowOffset: { width: 0, height: -3 },
     shadowOpacity: 0.1,
     shadowRadius: 10,
@@ -85,7 +84,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between', 
     alignItems: 'center', 
     width: '100%', 
-    marginTop: 'auto', // Menaruh footer di paling bawah kartu putih
+    marginTop: 'auto', 
     marginBottom: 20 
   },
   backLink: { 

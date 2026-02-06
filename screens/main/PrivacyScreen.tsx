@@ -5,28 +5,28 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker'; // Import Image Picker
+import * as ImagePicker from 'expo-image-picker'; 
 
-// Import Konfigurasi Firebase
+
 import { auth, db } from '../../firebaseConfig';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 
 const PrivacyScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   
-  // State
+ 
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [image, setImage] = useState<string | null>(null);
 
-  // Form State
+  
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('******');
   const [showPassword, setShowPassword] = useState(false);
 
-  // 1. Ambil Data User
+ 
   const fetchUserData = async () => {
     try {
       const user = auth.currentUser;
@@ -37,7 +37,7 @@ const PrivacyScreen: React.FC = () => {
           setName(data.name || '');
           setUsername(data.username || '');
           setEmail(user.email || '');
-          // Jika ada URL foto di firestore, set ke state image
+         
           if (data.profileImage) setImage(data.profileImage);
         }
       }
@@ -52,9 +52,9 @@ const PrivacyScreen: React.FC = () => {
     fetchUserData();
   }, []);
 
-  // 2. Fungsi Pilih Foto dari Galeri
+ 
   const pickImage = async () => {
-    // Minta izin akses galeri
+   
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     
     if (status !== 'granted') {
@@ -64,7 +64,7 @@ const PrivacyScreen: React.FC = () => {
 
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true, // Biar bisa di-crop kotak
+      allowsEditing: true, 
       aspect: [1, 1],
       quality: 0.7,
     });
@@ -74,7 +74,7 @@ const PrivacyScreen: React.FC = () => {
     }
   };
 
-  // 3. Fungsi Simpan (Update Firestore)
+  
   const handleSave = async () => {
     setUpdating(true);
     try {
@@ -83,7 +83,7 @@ const PrivacyScreen: React.FC = () => {
         await updateDoc(doc(db, "users", user.uid), {
           name: name,
           username: username,
-          profileImage: image, // Simpan URI foto (lokal/URL)
+          profileImage: image, 
         });
         Alert.alert("Sukses", "Profil berhasil diperbarui!");
       }
@@ -103,7 +103,7 @@ const PrivacyScreen: React.FC = () => {
       <StatusBar barStyle="light-content" backgroundColor="#0095FF" />
       <ScrollView showsVerticalScrollIndicator={false}>
         
-        {/* Header */}
+       
         <View style={styles.headerBackground}>
           <SafeAreaView style={styles.headerContent}>
             <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconCircle}>
@@ -116,14 +116,14 @@ const PrivacyScreen: React.FC = () => {
           </SafeAreaView>
         </View>
 
-        {/* Profile Pic Section */}
+       
         <View style={styles.profileSection}>
           <View style={styles.avatarWrapper}>
             <Image 
               source={image ? { uri: image } : require('../../assets/avatar_kayla.jpeg')} 
               style={styles.avatarImage} 
             />
-            {/* Klik Pensil untuk Pilih Foto */}
+           
             <TouchableOpacity style={styles.editPhotoBadge} onPress={pickImage}>
               <MaterialCommunityIcons name="pencil" size={16} color="#FFF" />
             </TouchableOpacity>
@@ -132,7 +132,7 @@ const PrivacyScreen: React.FC = () => {
           <Text style={styles.userStatusText}>Newbie</Text>
         </View>
 
-        {/* Form Input (Sama seperti desain John Doe kamu) */}
+        
         <View style={styles.formContainer}>
           <Text style={styles.inputLabel}>Name</Text>
           <View style={styles.inputWrapper}><TextInput style={styles.input} value={name} onChangeText={setName} /></View>
@@ -153,7 +153,7 @@ const PrivacyScreen: React.FC = () => {
           </View>
           <Text style={styles.errorText}>Wrong Password!</Text>
 
-          {/* Footer Info */}
+         
           <View style={styles.footerInfoRow}>
             <View style={styles.ageBox}>
               <Text style={styles.footerLabel}>Age</Text>
@@ -168,7 +168,7 @@ const PrivacyScreen: React.FC = () => {
   );
 };
 
-// --- STYLES ---
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF' },
   loadingCenter: { flex: 1, justifyContent: 'center', alignItems: 'center' },

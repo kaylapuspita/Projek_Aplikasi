@@ -1,4 +1,3 @@
-// hooks/useInternetConnection.ts
 import { useState, useEffect } from 'react';
 import * as Network from 'expo-network';
 

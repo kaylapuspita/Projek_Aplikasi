@@ -14,10 +14,9 @@ const RegisterPasswordScreen = ({ navigation, route }: any) => {
     
     setLoading(true);
     try {
-      // 1. Buat User di Auth
       const res = await createUserWithEmailAndPassword(auth, email, password);
       
-      // 2. Simpan Data ke Firestore
+     
       await setDoc(doc(db, "users", res.user.uid), {
         name, age, email, 
         uid: res.user.uid,
@@ -25,8 +24,7 @@ const RegisterPasswordScreen = ({ navigation, route }: any) => {
       });
 
       Alert.alert("Success", "Account Created!");
-      // Navigasi ke Home (Pastikan nama screen Home ada di App kamu)
-      // navigation.replace('MainApp'); 
+      
     } catch (e: any) {
       Alert.alert("Register Error", e.message);
     } finally {
@@ -48,7 +46,7 @@ const RegisterPasswordScreen = ({ navigation, route }: any) => {
   );
 };
 
-// Tambahkan gaya khusus password strength di styles
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF', padding: 30 },
   inner: { flex: 1, justifyContent: 'center', alignItems: 'center' },

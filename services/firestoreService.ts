@@ -1,4 +1,3 @@
-// services/firestoreService.ts
 import { db } from '../firebaseConfig';
 import {
   collection,
@@ -13,7 +12,7 @@ import {
   Timestamp,
 } from 'firebase/firestore';
 
-// --- Interfaces (Struktur Data) ---
+
 export interface UserProfile {
   name: string;
   email: string;
@@ -54,7 +53,7 @@ export interface QuizItem {
   totalItems?: number;
 }
 
-// This is the Question shape expected by many screens
+
 export interface Question {
   id: string;
   type: 'multiple-choice' | 'text-input' | 'drag-and-drop';
@@ -66,7 +65,7 @@ export interface Question {
   sentence?: string[];
 }
 
-// --- User Profile Functions ---
+
 export const createUserProfile = async (uid: string, profileData: Omit<UserProfile, 'createdAt'>) => {
   const userDocRef = doc(db, 'users', uid);
   await setDoc(userDocRef, {
@@ -121,7 +120,7 @@ export const updateLanguageProgress = async (
   }
 };
 
-// --- Language Functions ---
+
 export const getLanguages = async (): Promise<Language[]> => {
   const languagesCol = collection(db, 'languages');
   const languageSnapshot = await getDocs(languagesCol);
@@ -161,7 +160,7 @@ export const getLanguagesByCategory = async (category: string): Promise<Language
   return languageList;
 };
 
-// --- Quiz Functions ---
+
 export const getQuizzesForLanguageAndLevel = async (
   languageId: string,
   level: number,
@@ -173,16 +172,16 @@ export const getQuizzesForLanguageAndLevel = async (
   return quizList;
 };
 
-// --- Compatibility wrapper used by screens: getLessonQuestions ---
+
 export const getLessonQuestions = async (languageId: string, lessonId: string): Promise<Question[]> => {
   try {
-    // Try to interpret lessonId as level number
+   
     const levelNum = Number(lessonId);
     const levelToFetch = !isNaN(levelNum) && levelNum > 0 ? levelNum : 1;
     const quizzes = await getQuizzesForLanguageAndLevel(languageId, levelToFetch);
 
     const mapped: Question[] = quizzes.map((q: any) => {
-      // Normalize fields
+      
       const typeMap: any = {
         'multiple-choice': 'multiple-choice',
         'text-input': 'text-input',
@@ -211,7 +210,7 @@ export const getLessonQuestions = async (languageId: string, lessonId: string): 
   }
 };
 
-// --- Achievements (demo) ---
+
 export interface Achievement {
   id: string;
   name: string;

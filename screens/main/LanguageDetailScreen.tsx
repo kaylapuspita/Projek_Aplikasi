@@ -36,16 +36,10 @@ const LANGUAGE_DATA_MAP: any = {
 };
 
 const LanguageDetailScreen = ({ navigation, route }: any) => {
-  // 1. Ambil data
-  const { languageName, image } = route.params || {};
-
-  // 2. DEBUG: Cek di terminal apakah languageName muncul?
-  console.log("Bahasa yang diterima:", languageName);
-
-  // 3. Normalisasi (pakai trim untuk hapus spasi tak sengaja)
-  const lookupKey = languageName ? languageName.toLowerCase().trim() : "sundanese";
   
-  // 4. Ambil data dari Map
+  const { languageName, image } = route.params || {};
+  console.log("Bahasa yang diterima:", languageName);
+  const lookupKey = languageName ? languageName.toLowerCase().trim() : "sundanese";
   const detail = LANGUAGE_DATA_MAP[lookupKey] || LANGUAGE_DATA_MAP["sundanese"];
 
   return (

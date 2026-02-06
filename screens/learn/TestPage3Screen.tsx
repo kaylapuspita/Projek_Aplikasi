@@ -14,7 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 
-// DATA SOAL: 3 Soal per Bahasa
+
 const TEST_DATA: any = {
   Sundanese: [
     {

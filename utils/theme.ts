@@ -57,9 +57,9 @@ export const FONTS = {
   body5: { fontSize: SIZES.body5, lineHeight: 18 },
 };
 
-// Objek Colors (dengan mapping yang konsisten untuk mencegah undefined)
+
 export const Colors = {
-  ...COLORS, // Spread semua COLORS agar tersedia di objek Colors
+  ...COLORS, 
   red: COLORS.danger,
   grey: COLORS.gray,
   lightGrey: COLORS.lightGray,

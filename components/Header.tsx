@@ -1,4 +1,3 @@
-// components/Header.tsx
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform, StatusBar } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,11 +25,11 @@ const Header: React.FC<HeaderProps> = ({
 
   const handleBack = () => {
     if (onBackPress) return onBackPress();
-    // safe fallback
+   
     try {
       navigation.goBack();
     } catch {
-      // no-op
+      
     }
   };
 

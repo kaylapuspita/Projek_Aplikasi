@@ -1,4 +1,3 @@
-// screens/SplashScreen.tsx
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, Image, ActivityIndicator } from 'react-native';
 import { COLORS, SIZES } from '../utils/theme';
@@ -6,7 +5,7 @@ import { COLORS, SIZES } from '../utils/theme';
 const SplashScreen: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
-      // AppNavigator handles navigation after auth check
+      
     }, 2000);
     return () => clearTimeout(timer);
   }, []);

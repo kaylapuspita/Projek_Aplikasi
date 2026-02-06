@@ -52,7 +52,7 @@ const ACHIEVEMENTS = [
 
 const AchievementScreen = () => {
 
-  // Fungsi render bintang kecil menggunakan Icon FontAwesome
+  
   const renderStars = (count: number) => {
     let stars = [];
     for (let i = 1; i <= 5; i++) {
@@ -73,7 +73,7 @@ const AchievementScreen = () => {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFF" />
       
-      {/* Header */}
+     
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Achievement</Text>
         <TouchableOpacity style={styles.menuButton}>
@@ -83,7 +83,7 @@ const AchievementScreen = () => {
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
-        {/* Total Achievement Section */}
+       
         <View style={styles.totalCard}>
           <View style={styles.progressWrapper}>
              <View style={styles.circleBg}>
@@ -99,11 +99,11 @@ const AchievementScreen = () => {
           </View>
         </View>
 
-        {/* List Achievement Cards */}
+       
         {ACHIEVEMENTS.map((item) => (
           <View key={item.id} style={[styles.card, { backgroundColor: item.color }]}>
             
-            {/* Lingkaran Icon Utama (Tetap pakai gambar dari asset) */}
+            
             <View style={styles.iconOuterCircle}>
                <View style={styles.iconInnerCircle}>
                   <Image source={item.icon} style={styles.mainIcon} resizeMode="contain" />
@@ -113,7 +113,7 @@ const AchievementScreen = () => {
             <View style={styles.cardContent}>
               <View style={styles.cardHeader}>
                 <Text style={styles.cardTitle}>{item.title}</Text>
-                {/* Rating Bintang Kecil (Sekarang pakai Icon, bukan gambar) */}
+                
                 <View style={styles.starRow}>
                   {renderStars(item.stars)}
                 </View>

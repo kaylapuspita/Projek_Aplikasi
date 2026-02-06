@@ -17,7 +17,7 @@ import { RootStackParamList } from '../../navigation/AppNavigator';
 import { Colors, Spacing } from '../../utils/theme';
 import { Ionicons } from '@expo/vector-icons';
 
-// Kita pakai any untuk navigation prop agar fleksibel pindah antar navigator
+
 type SettingsScreenNavigationProp = NativeStackNavigationProp<any>;
 
 const SettingsScreen: React.FC = () => {
@@ -37,11 +37,11 @@ const SettingsScreen: React.FC = () => {
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFF" />
       
-      {/* HEADER SECTION - Back button fixed! */}
+      
       <SafeAreaView style={styles.header}>
         <TouchableOpacity 
           onPress={() => {
-            // Karena di AppNavigator namanya 'Main', kita pakai target 'Main'
+            
             navigation.navigate('Main', { screen: 'Profile' });
           }} 
           style={styles.backButton}
@@ -58,7 +58,7 @@ const SettingsScreen: React.FC = () => {
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
-        {/* Language Section */}
+        
         <View style={styles.sectionCard}>
           <Text style={styles.sectionHeader}>Language</Text>
           <TouchableOpacity style={styles.settingItem} onPress={() => handleLanguageSelection('first')}>
@@ -71,7 +71,7 @@ const SettingsScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
-        {/* Other Settings Section */}
+       
         <View style={styles.sectionCard}>
           <Text style={styles.sectionHeader}>Other Settings</Text>
           

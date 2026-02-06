@@ -15,7 +15,7 @@ import {
 } from 'firebase/auth';
 import { auth } from '../../firebaseConfig'; 
 
-// Wajib agar browser bisa menutup otomatis setelah login
+
 WebBrowser.maybeCompleteAuthSession();
 
 const LoginScreen = ({ navigation }: any) => {
@@ -26,18 +26,17 @@ const LoginScreen = ({ navigation }: any) => {
 
   console.log("ALAMAT SAYA:", AuthSession.makeRedirectUri());
 
-  // --- CONFIG GOOGLE AUTH ---
- // --- CONFIG GOOGLE AUTH ---
+ 
   const [request, response, promptAsync] = Google.useAuthRequest({
     webClientId: '869776483833-v7htbvjbfq89um73mopg8i2kl68cd3t7.apps.googleusercontent.com',
     androidClientId: '869776483833-v7htbvjbfq89um73mopg8i2kl68cd3t7.apps.googleusercontent.com',
     iosClientId: '869776483833-v7htbvjbfq89um73mopg8i2kl68cd3t7.apps.googleusercontent.com',
     
-    // Gunakan URI yang sama persis dengan yang didaftarkan di Redirect URIs
+   
     redirectUri: 'https://auth.expo.io/@anonymous/bahasaku-app',
   });
 
-  // Listener untuk menangkap hasil login Google
+  
   useEffect(() => {
     if (response?.type === 'success') {
       const { id_token } = response.params;
@@ -55,7 +54,7 @@ const LoginScreen = ({ navigation }: any) => {
     }
   }, [response]);
 
-  // Handle Login Manual
+ 
   const handleLogin = async () => {
     if (!email || !password) return Alert.alert('Oops!', 'Email & Password harus diisi.');
     

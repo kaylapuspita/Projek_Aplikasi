@@ -10,7 +10,7 @@ const { width } = Dimensions.get('window');
 const HomeScreen = ({ navigation }: any) => {
   return (
     <View style={styles.container}>
-      {/* Background Biru untuk Status Bar */}
+     
       <SafeAreaView style={{ backgroundColor: '#0095FF' }} />
       
       <ScrollView 
@@ -18,7 +18,7 @@ const HomeScreen = ({ navigation }: any) => {
         bounces={false} 
         style={{ flex: 1 }}
       >
-        {/* HEADER SECTION */}
+        
         <View style={styles.header}>
           <View style={styles.headerContent}>
             <View style={styles.headerTextContainer}>
@@ -35,13 +35,12 @@ const HomeScreen = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* CONTENT SECTION (KARTU PUTIH) */}
+        
         <View style={styles.contentCard}>
           <View style={styles.handle} />
           
           <Text style={styles.sectionTitle}>Language Being Learned</Text>
 
-          {/* LIST LANGUAGES */}
           <View style={styles.listContainer}>
             <LanguageItem 
               name="Sundanese" 
@@ -89,10 +88,10 @@ const LanguageItem = ({ name, progress, percentage, image, onPress }: any) => (
 const styles = StyleSheet.create({
   container: { 
     flex: 1, 
-    backgroundColor: '#FFF' // Diubah jadi putih agar Bottom Tab bersih
+    backgroundColor: '#FFF' 
   },
   header: { 
-    backgroundColor: '#0095FF', // Background biru hanya di header
+    backgroundColor: '#0095FF', 
     paddingBottom: 40,
     paddingTop: 10
   },
@@ -112,7 +111,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF', 
     borderTopLeftRadius: 40, 
     borderTopRightRadius: 40, 
-    marginTop: -35, // Menarik kartu ke atas agar menimpa header biru
+    marginTop: -35, 
     paddingHorizontal: 20,
     paddingBottom: 20
   },
